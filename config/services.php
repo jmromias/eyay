@@ -34,5 +34,10 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    'ollama' => [
+    'base_url' => env('OLLAMA_BASE_URL', 'http://127.0.0.1:11434'),
+    'model' => env('OLLAMA_MODEL', 'gpt-oss:20b'),
+    // 'secondary_model' => env('OLLAMA_SECONDARY_MODEL', 'qwen3:4b-instruct'),
+],
 
 ];
