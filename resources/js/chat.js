@@ -14,13 +14,12 @@ function addMessage(role, text) {
 async function getReply(text) {
     const token = document.querySelector('meta[name="csrf-token"]')?.content;
     if (!token) {throw new Error('Missing CSRF token. Refresh the page.');}
-    const response = await fetch('/chat', {
+    const response = await fetch('/chat', {//goint to web.php to be routed...
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
-            'X-CSRF-TOKEN': token,
-        },
+            'X-CSRF-TOKEN': token,},
         body: JSON.stringify({ message: text }),
         signal: AbortSignal.timeout(190000),
     });

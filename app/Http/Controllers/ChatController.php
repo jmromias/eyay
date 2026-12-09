@@ -22,7 +22,13 @@ class ChatController extends Controller
                     rtrim(config('services.ollama.base_url'), '/') . '/api/chat',
                     [
                         'model' => config('services.ollama.model'),
-                        'stream' => false,
+                        'stream' => true,
+                        // 'stream' => false,
+                        'keep_alive' => '10s',
+                        'options' => [
+                            'num_thread' => 4,
+                            'num_ctx' => 2048,
+                        ],  
                         'messages' => [
                             [
                                 'role' => 'user',
